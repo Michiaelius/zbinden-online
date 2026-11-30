@@ -30,6 +30,26 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "NewsArticle",
+      "@id": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html",
+      "url": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html",
+      "headline": "Digitale Kinderartikel-Börse – Pauline Zbinden aus Sisseln vereinfacht das Weitergeben von Kinderkleidern, Spielsachen und Co.",
+      "datePublished": "2026-11-26",
+      "inLanguage": "de-CH",
+      "author": {
+        "@type": "Person",
+        "name": "Sonja Fasler"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "fricktal.info",
+        "url": "https://www.fricktal.info/"
+      },
+      "about": {
+        "@id": "https://www.zbinden.online/#pauline-zbinden"
+      }
+    },
+    {
       "@type": "ProfilePage",
       "@id": "https://www.zbinden.online/fr/portfolio#profilepage",
       "url": "https://www.zbinden.online/fr/portfolio",
@@ -79,6 +99,7 @@
           "name": "IUT de Mulhouse"
         }
       ],
+      "subjectOf": { "@id": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html" },
       "sameAs": [
         "https://www.linkedin.com/in/pauline-zbinden"
       ]
@@ -677,6 +698,11 @@
     .menu-extra{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:6px; padding:12px .4em 2px; border-top:1px solid var(--sec-line); }
   }
   @media (max-width:400px){ .svc-switch a{ font-size:.7rem; letter-spacing:.02em; padding:.65em .2em; } }
+  .proj-press{ margin:20px 0 0; border-left:2px solid var(--sec-line-gold); padding:2px 0 2px 18px; }
+  .proj-press blockquote{ margin:0 0 8px; font-size:.94rem; line-height:1.6; color:var(--sec-ink); font-weight:300; }
+  .proj-press figcaption{ font-family:var(--font-ui); font-size:.86rem; line-height:1.5; color:var(--sec-muted); }
+  .proj-press a{ display:inline-block; margin-top:8px; font-family:var(--font-ui); font-weight:600; font-size:.88rem; color:var(--sec-gold-deep); text-decoration:none; }
+  .proj-press a:hover{ text-decoration:underline; text-underline-offset:3px; }
 </style>
 </head>
 <body>
@@ -758,10 +784,16 @@
               <li>Recherche par catégorie, taille, âge, prix et rayon autour de son code postal</li>
               <li>Profils d’enfants : un geste suffit pour voir ce qui va à son enfant en ce moment</li>
               <li>Pensée pour le smartphone — on rejoint le groupe par un lien d’invitation, sans passer par un app store</li>
-              <li>Trois jours entre la première idée et le lancement dans le groupe</li>
+              <li>Première version en quelques heures, lancement dans le groupe après trois jours</li>
+              <li>Mi-novembre 2026 : environ 180 parents, près de 380 annonces dans 24 localités</li>
             </ul>
             <div class="chips"><span class="chip">HTML · CSS · JavaScript</span><span class="chip">Vercel Functions</span><span class="chip">Supabase (Postgres)</span></div>
             <p class="proj-note">Application privée — accès réservé aux membres du groupe.</p>
+            <figure class="proj-press">
+              <blockquote cite="https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html">« Si l’idée est devenue si vite une offre qui fonctionne, Pauline Zbinden le doit aussi à l’intelligence artificielle. »</blockquote>
+              <figcaption>Sonja Fasler, fricktal.info, 26 novembre 2026 (traduit de l’allemand)</figcaption>
+              <a href="https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html" target="_blank" rel="noopener">Lire l’article (en allemand) ↗</a>
+            </figure>
           </div>
           <div class="proj-visual">
           <div class="phone"><img src="/images/referenzen/kinderboerse-mobile.webp" width="780" height="1688" alt="La Kinderbörse sur smartphone : filtres de recherche et annonces (données d’exemple)" loading="lazy"></div>

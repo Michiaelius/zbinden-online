@@ -33,6 +33,26 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "NewsArticle",
+      "@id": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html",
+      "url": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html",
+      "headline": "Digitale Kinderartikel-Börse – Pauline Zbinden aus Sisseln vereinfacht das Weitergeben von Kinderkleidern, Spielsachen und Co.",
+      "datePublished": "2026-11-26",
+      "inLanguage": "de-CH",
+      "author": {
+        "@type": "Person",
+        "name": "Sonja Fasler"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "fricktal.info",
+        "url": "https://www.fricktal.info/"
+      },
+      "about": {
+        "@id": "https://www.zbinden.online/#pauline-zbinden"
+      }
+    },
+    {
       "@type": [
         "Organization",
         "ProfessionalService"
@@ -171,6 +191,7 @@
         "IoT",
         "Tests logiciels"
       ],
+      "subjectOf": { "@id": "https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html" },
       "sameAs": [
         "https://www.linkedin.com/in/pauline-zbinden"
       ]
@@ -526,6 +547,14 @@
   .me-quotes figcaption{ font-size:.86rem; color:var(--sec-muted); font-family:var(--font-ui); }
   .me-note{ margin:1.2em 0 0; font-size:.84rem; color:var(--sec-muted); font-weight:300; }
   @media (max-width:760px){ .me{ grid-template-columns:1fr; } .me-photo{ max-width:220px; } }
+  /* ---------- Presse ---------- */
+  .press{ margin:clamp(36px,5vw,52px) 0 0; display:grid; grid-template-columns:minmax(150px,200px) 1fr; background:var(--sec-bg-2); border:1px solid var(--sec-line-gold); border-radius:var(--r-md); overflow:hidden; }
+  .press img{ display:block; width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; }
+  .press-body{ padding:clamp(22px,3vw,34px); align-self:center; }
+  .press-src{ font-family:var(--font-ui); font-weight:600; font-size:.9rem; color:var(--sec-gold-deep); margin:10px 0 14px; }
+  .press blockquote{ margin:0 0 12px; font-size:1.12rem; line-height:1.6; color:var(--sec-ink); max-width:58ch; }
+  .press figcaption{ font-family:var(--font-ui); font-size:.86rem; line-height:1.5; color:var(--sec-muted); margin:0 0 16px; }
+  @media (max-width:640px){ .press{ grid-template-columns:1fr; } .press img{ aspect-ratio:4/3; object-position:50% 22%; } }
   .menu-link.about{ color:var(--sec-gold); border-bottom:1px solid var(--sec-line); border-radius:0; margin-bottom:4px; }
   .menu-link.home:has(+ .menu-link.about){ border-bottom:0; margin-bottom:0; }
 
@@ -665,6 +694,7 @@
       <a class="menu-link" href="#problem">Le problème</a>
       <a class="menu-link" href="#so-arbeite-ich">Ma façon de travailler</a>
       <a class="menu-link" href="#ueber-mich">Pourquoi moi</a>
+      <a class="menu-link" href="#presse">Dans la presse</a>
       <a class="menu-link" href="#referenzen">Références</a>
       <a class="menu-link" href="#faq">FAQ</a>
       <a class="menu-link" href="#kontakt">Contact</a>
@@ -772,6 +802,16 @@
           <a class="me-cta" href="/fr/portfolio">Mon parcours et mes projets →</a>
         </div>
       </div>
+      <figure class="press" id="presse">
+        <img src="/images/presse/pauline-zbinden-laptop.webp" width="640" height="800" alt="Pauline Zbinden travaille sur son ordinateur portable" loading="lazy">
+        <div class="press-body">
+          <span class="eyebrow">Dans la presse</span>
+          <p class="press-src">fricktal.info · 26 novembre 2026</p>
+          <blockquote cite="https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html">« Si l’idée est devenue si vite une offre qui fonctionne, Pauline Zbinden le doit aussi à l’intelligence artificielle. »</blockquote>
+          <figcaption>Sonja Fasler, fricktal.info, à propos de mon application Kinderbörse (traduit de l’allemand)</figcaption>
+          <a class="me-cta" href="https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html" target="_blank" rel="noopener">Lire l’article (en allemand) ↗</a>
+        </div>
+      </figure>
       <div class="me-quotes">
         <figure>
           <blockquote>« Grâce à sa capacité d'analyse précise et à sa vivacité d'esprit, elle était à tout moment en mesure de cerner correctement des situations difficiles et de trouver rapidement de bonnes solutions. […] Mme Zbinden a convaincu par sa fiabilité. »</blockquote>
@@ -823,9 +863,10 @@
           <div class="work-body">
             <span class="service-tag">Application web · Fricktal</span>
             <h3>Kinderbörse</h3>
-            <p>Plus de 500 parents d’un groupe WhatsApp échangent vêtements et jouets d’enfants. Plus aucune annonce ne se perd dans la discussion : on cherche par taille, âge et rayon. De l’idée au lancement : trois jours.</p>
+            <p>Plus de 500 parents d’un groupe WhatsApp échangent vêtements et jouets d’enfants. Plus aucune annonce ne se perd dans la discussion : on cherche par taille, âge et rayon. Première version en quelques heures, lancement après trois jours.</p>
             <div class="work-links">
               <a href="/fr/portfolio#kinderboerse">Voir le projet →</a>
+              <a href="https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html" target="_blank" rel="noopener">Article dans fricktal.info ↗</a>
             </div>
           </div>
         </article>

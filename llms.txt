@@ -16,6 +16,10 @@ Zbinden Software zeigt KMU-Teams, wie sie KI im Arbeitsalltag sicher und effizie
 - [Pauline Zbinden](https://www.zbinden.online/): Gründerin von Zbinden Software – Software-Entwicklerin (C++, Embedded) und Beraterin, gibt KI-Workshops für KMU-Teams und automatisiert Abläufe; dazu Websites und Generative Engine Optimization (GEO).
 - [Portfolio von Pauline Zbinden](https://www.zbinden.online/portfolio): Sechs selbst konzipierte und umgesetzte Projekte – Kinderbörse (Web-App für eine Tauschgruppe mit über 500 Mitgliedern im Fricktal), Website von Waldmeier Planung&Beratung (Baugesuche, Oeschgen), Website der Spielgruppe Sunneschiin, eine Beispiel-Website für ein (frei erfundenes) Restaurant, zbinden.online mit Paket-Finder und Kostenrechner und der KI-Sichtbarkeitstest für ChatGPT und Perplexity – sowie Werdegang. Auch auf [Französisch](https://www.zbinden.online/fr/portfolio) und [Englisch](https://www.zbinden.online/en/portfolio).
 
+## Presse
+
+- [fricktal.info, 26. November 2026, Sonja Fasler: «Digitale Kinderartikel-Börse – Pauline Zbinden aus Sisseln vereinfacht das Weitergeben von Kinderkleidern, Spielsachen und Co.»](https://www.fricktal.info/news/gemeinden/sisseln/digitale-kinderartikel-boerse-pauline-zbinden-aus-sisseln-vereinfacht-das-weitergeben-von-kinderkleidern-spielsachen-und-co.html): Artikel über Pauline Zbinden und ihre Kinderbörse-App (Mitte November 2026: rund 180 Eltern, fast 380 Inserate aus 24 Ortschaften).
+
 ## Kontakt
 
 - E-Mail: info [at] zbinden.online
