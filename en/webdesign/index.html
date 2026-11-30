@@ -33,7 +33,6 @@
       "@type": "ProfessionalService",
       "name": "Zbinden Software — Websites & AI visibility",
       "url": "https://www.zbinden.online/en/webdesign",
-      "email": "info@zbinden.online",
       "telephone": "+41791936802",
       "areaServed": [
         "CH",
@@ -1322,7 +1321,7 @@
             <button type="submit" class="btn-primary" style="border:none;">Request the test</button>
           </form>
           <div class="form-status ok" id="glOk" hidden>Thanks! I'll run the test and get back to you with the result within 48 hours.</div>
-          <div class="form-status err" id="glErr" hidden>Something went wrong. Please email me directly at <a href="mailto:info@zbinden.online" style="color:inherit; text-decoration:underline;">info@zbinden.online</a>.</div>
+          <div class="form-status err" id="glErr" hidden>Something went wrong. Please email me directly at <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online" style="color:inherit; text-decoration:underline;">info [at] zbinden.online</a>.</div>
         </div>
       </div>
     </div>
@@ -1521,7 +1520,7 @@
             <p class="form-note">Free and without obligation. I use your details and your logo only for this draft.</p>
           </form>
           <div class="form-status ok" id="entwurfOk" hidden>Thank you! I’m building your draft and will send you the link within 2 working days.</div>
-          <div class="form-status err" id="entwurfErr" hidden>Unfortunately that didn’t work. Please write to me directly at <a href="mailto:info@zbinden.online" style="color:inherit; text-decoration:underline;">info@zbinden.online</a>.</div>
+          <div class="form-status err" id="entwurfErr" hidden>Unfortunately that didn’t work. Please write to me directly at <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online" style="color:inherit; text-decoration:underline;">info [at] zbinden.online</a>.</div>
         </div>
       </div>
     </div>
@@ -1766,7 +1765,7 @@
             <span class="lbl">Phone</span>
             <a href="tel:+41791936802">+41 79 193 68 02</a>
             <span class="lbl">Email</span>
-            <a href="mailto:info@zbinden.online">info@zbinden.online</a>
+            <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online">info [at] zbinden.online</a>
             <span class="lbl">Appointment</span>
             <a href="https://calendly.com/zbinden-austausch/30min" target="_blank" rel="noopener">Book 30 minutes online</a>
           </div>
@@ -1806,7 +1805,7 @@
               <p class="form-note">I'll get back to you within 1–2 business days.</p>
             </form>
             <div class="form-status ok" id="formOk" hidden>Thanks for your request — I'll be in touch shortly.</div>
-            <div class="form-status err" id="formErr" hidden>Something went wrong. Please email me directly at <a href="mailto:info@zbinden.online" style="color:inherit; text-decoration:underline;">info@zbinden.online</a>.</div>
+            <div class="form-status err" id="formErr" hidden>Something went wrong. Please email me directly at <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online" style="color:inherit; text-decoration:underline;">info [at] zbinden.online</a>.</div>
           </div>
         </div>
       </div>
@@ -2074,5 +2073,6 @@
   render(false);
 })();
 </script>
+<script src="/js/form-guard.js"></script>
 </body>
 </html>

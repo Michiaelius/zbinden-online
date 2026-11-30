@@ -35,7 +35,6 @@
       "@id": "https://www.zbinden.online/en/ki-workshops#service",
       "name": "Zbinden Software — AI workshops for teams",
       "url": "https://www.zbinden.online/en/ki-workshops",
-      "email": "info@zbinden.online",
       "telephone": "+41791936802",
       "inLanguage": "en",
       "address": {
@@ -1032,7 +1031,7 @@
             <span class="lbl">Phone</span>
             <a href="tel:+41791936802">+41 79 193 68 02</a>
             <span class="lbl">Email</span>
-            <a href="mailto:info@zbinden.online">info@zbinden.online</a>
+            <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online">info [at] zbinden.online</a>
           </div>
           <div>
             <form class="request" id="requestForm" action="/api/contact" method="POST" data-sending="Sending …"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -1068,7 +1067,7 @@
               <p class="form-note">Prefer to write? I'll get back to you within 1–2 working days.</p>
             </form>
             <div class="form-status ok" id="formOk" role="status" hidden>Thank you for your request — I'll be in touch shortly.</div>
-            <div class="form-status err" id="formErr" role="alert" hidden>Unfortunately that didn't work. Please write to me directly at <a href="mailto:info@zbinden.online" style="color:inherit; text-decoration:underline;">info@zbinden.online</a>.</div>
+            <div class="form-status err" id="formErr" role="alert" hidden>Unfortunately that didn't work. Please write to me directly at <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online" style="color:inherit; text-decoration:underline;">info [at] zbinden.online</a>.</div>
           </div>
         </div>
       </div>
@@ -1158,5 +1157,6 @@
   }
 })();
 </script>
+<script src="/js/form-guard.js"></script>
 </body>
 </html>

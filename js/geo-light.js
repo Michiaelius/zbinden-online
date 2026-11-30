@@ -28,7 +28,7 @@
       lang: 'Sprache Ihrer Kundschaft', langs: { de: 'Deutsch', fr: 'Französisch', en: 'Englisch' },
       questions: 'Diese 8 Fragen stelle ich ChatGPT und Perplexity',
       submit: 'Stimmt so – Test anfordern', sending: 'Wird gesendet …', back: 'Zurück',
-      error: 'Das hat leider nicht geklappt. Schreiben Sie mir direkt an info@zbinden.online.',
+      error: 'Das hat leider nicht geklappt. Schreiben Sie mir direkt an info\u0040zbinden.online.',
     },
     fr: {
       analyze: 'Analyser le site', analyzing: 'Je lis votre site …',
@@ -42,7 +42,7 @@
       lang: 'Langue de vos clients', langs: { de: 'Allemand', fr: 'Français', en: 'Anglais' },
       questions: 'Les 8 questions que je pose à ChatGPT et Perplexity',
       submit: 'C’est juste – demander le test', sending: 'Envoi en cours …', back: 'Retour',
-      error: 'Un problème est survenu. Écrivez-moi directement à info@zbinden.online.',
+      error: 'Un problème est survenu. Écrivez-moi directement à info\u0040zbinden.online.',
     },
     en: {
       analyze: 'Analyse website', analyzing: 'Reading your website …',
@@ -56,7 +56,7 @@
       lang: 'Language of your customers', langs: { de: 'German', fr: 'French', en: 'English' },
       questions: 'The 8 questions I ask ChatGPT and Perplexity',
       submit: 'Looks right – request the test', sending: 'Sending …', back: 'Back',
-      error: 'Something went wrong. Please email me directly at info@zbinden.online.',
+      error: 'Something went wrong. Please email me directly at info\u0040zbinden.online.',
     },
   }[UI_LANG];
 

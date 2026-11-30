@@ -13,6 +13,8 @@
  * Variable d'environnement : RESEND_API_KEY (optionnel : CONTACT_TO)
  */
 
+import { sameOrigin, tokenAge, consumeToken, tooMany, spamReasons } from './_guard.mjs';
+
 const FROM = 'Zbinden Software <info@zbinden.online>';
 const PHONE = '+41 79 193 68 02';
 const PALETTES = ['auto', 'eigen', 'pistazie', 'schiefer', 'flamingo', 'kiwi', 'kokos', 'feige', 'glut', 'muschel', 'ozean', 'salbei'];
@@ -184,7 +186,12 @@ export default async function handler(req, res) {
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   if (!b || typeof b !== 'object') { res.status(400).json({ error: 'Invalid body' }); return; }
-  if (b._gotcha) { res.status(200).json({ ok: true }); return; }
+  if (b._gotcha || b.subject) { res.status(200).json({ ok: true }); return; }
+
+  // Anti-robots (api/_guard.mjs) : page du site + jeton signé obligatoires, limite par IP.
+  const age = sameOrigin(req) ? tokenAge(b._t) : -1;
+  if (age < 0) { res.status(403).json({ error: 'Forbidden' }); return; }
+  if (tooMany(req, 'entwurf', 5)) { res.status(429).json({ error: 'Too many requests' }); return; }
 
   const email = str(b.email, 200);
   const company = str(b.company, 200);
@@ -230,14 +237,17 @@ export default async function handler(req, res) {
   const attachments = [{ filename: `entwurf-${stem}.json`, content: Buffer.from(JSON.stringify(brief, null, 2)).toString('base64') }];
   if (d.logo) attachments.push({ filename: brief.logo, content: d.logo.data });
 
-  const status = await startMockupRun(req, brief, d.logo);
+  const spam = spamReasons({ company: d.company, message: d.message }, age);
+  const status = spam.length
+    ? `Probablement un robot (${spam.join(', ')}). Aucune confirmation envoyée, ébauche non lancée.`
+    : await startMockupRun(req, brief, d.logo);
   const stamp = Date.now();
   try {
     const r = await sendMail(key, {
       from: FROM,
       to: [process.env.CONTACT_TO || 'info@zbinden.online'],
       reply_to: email,
-      subject: `Nouvelle demande Entwurf — ${company.replace(/[\r\n]+/g, ' ').slice(0, 120)}`,
+      subject: `${spam.length ? '[Spam?] ' : ''}Nouvelle demande Entwurf — ${company.replace(/[\r\n]+/g, ' ').slice(0, 120)}`,
       html: renderHtml(d, brief, status),
       text: rows(d).map(function (r) { return `${r[0]}: ${r[1]}`; }).join('\n') + '\n\nentwurf.json :\n' + JSON.stringify(brief, null, 2),
       attachments,
@@ -251,6 +261,9 @@ export default async function handler(req, res) {
     res.status(502).json({ error: 'send error' });
     return;
   }
+
+  consumeToken(b._t);
+  if (spam.length) { res.status(200).json({ ok: true }); return; }
 
   // La demande est arrivée : un échec de la confirmation ne fait pas échouer le formulaire.
   const t = COPY[d.lang];

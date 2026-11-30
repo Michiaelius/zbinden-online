@@ -974,7 +974,7 @@
             <span class="lbl">Phone</span>
             <a href="tel:+41791936802">+41 79 193 68 02</a>
             <span class="lbl">Email</span>
-            <a href="mailto:info@zbinden.online">info@zbinden.online</a>
+            <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online">info [at] zbinden.online</a>
             <span class="lbl">Appointment</span>
             <a href="https://calendly.com/zbinden-austausch/30min" target="_blank" rel="noopener">Book 30 minutes online</a>
           </div>
@@ -1011,7 +1011,7 @@
               <p class="form-note">Free, no-obligation intro call. I'll get back to you within 1–2 business days.</p>
             </form>
             <div class="form-status ok" id="formOk" hidden>Thanks for your request — I'll be in touch shortly.</div>
-            <div class="form-status err" id="formErr" hidden>Something went wrong. Please email me directly at <a href="mailto:info@zbinden.online" style="color:inherit; text-decoration:underline;">info@zbinden.online</a>.</div>
+            <div class="form-status err" id="formErr" hidden>Something went wrong. Please email me directly at <a class="js-mail" href="#kontakt" data-u="info" data-d="zbinden.online" style="color:inherit; text-decoration:underline;">info [at] zbinden.online</a>.</div>
           </div>
         </div>
       </div>
@@ -1152,5 +1152,6 @@
   dlg.addEventListener('click', function(){ dlg.close(); });
 })();
 </script>
+<script src="/js/form-guard.js"></script>
 </body>
 </html>

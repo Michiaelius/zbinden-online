@@ -14,6 +14,7 @@
  * Protection des coûts : fixer une limite de dépenses mensuelle sur la clé OpenAI.
  */
 
+import { sameOrigin, tooMany } from './_guard.mjs';
 import { okUrl, getPage, pageText, pickLinks } from './_geo/site.mjs';
 
 const MODEL_DEFAULT = 'gpt-4o';
@@ -122,6 +123,8 @@ export default async function handler(req, res) {
     res.status(405).json({ ok: false, reason: 'method' });
     return;
   }
+  if (!sameOrigin(req)) { res.status(403).json({ ok: false, reason: 'forbidden' }); return; }
+  if (tooMany(req, 'preview', 10)) { res.status(429).json({ ok: false, reason: 'rate' }); return; }
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
     res.status(500).json({ ok: false, reason: 'not_configured' });

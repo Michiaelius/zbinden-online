@@ -276,7 +276,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _gotcha: get('_gotcha'), company: company.value, website: url, message: message.value,
+        _gotcha: get('_gotcha'), _t: get('_t'), subject: get('subject'), company: company.value, website: url, message: message.value,
         umfang: (form.querySelector('[name="umfang"]:checked') || {}).value, email: get('email'), phone: get('phone'),
         palette: v, farben: v === 'eigen' ? { haupt: haupt.value, akzent: akzent.value } : null,
         farbenAusLogo: v === 'eigen' && fromLogo, logo: logo, lang: lang,

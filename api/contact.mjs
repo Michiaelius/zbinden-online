@@ -15,6 +15,8 @@
  * (optionnel : CONTACT_TO pour changer l'adresse de réception)
  */
 
+import { sameOrigin, tokenAge, consumeToken, tooMany, spamReasons } from './_guard.mjs';
+
 const CALENDLY = 'https://calendly.com/zbinden-austausch/30min';
 const FROM = 'Zbinden Software <info@zbinden.online>';
 const PHONE = '+41 79 193 68 02';
@@ -309,10 +311,15 @@ export default async function handler(req, res) {
   }
 
   // Champ piège invisible : seuls les robots le remplissent.
-  if (b._gotcha) {
+  if (b._gotcha || b.subject) {
     res.status(200).json({ ok: true });
     return;
   }
+
+  // Anti-robots (api/_guard.mjs) : page du site + jeton signé obligatoires, limite par IP.
+  const age = sameOrigin(req) ? tokenAge(b._t) : -1;
+  if (age < 0) { res.status(403).json({ error: 'Forbidden' }); return; }
+  if (tooMany(req, 'contact', 5)) { res.status(429).json({ error: 'Too many requests' }); return; }
 
   const email = String(b.email || '').trim();
   const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && email.length <= 200;
@@ -333,14 +340,18 @@ export default async function handler(req, res) {
   };
 
   const who = (data.website || data.name || email).replace(/[\r\n]+/g, ' ').slice(0, 120);
-  const subject = `Nouvelle demande${data.package ? ' ' + data.package : ''} — ${who}`;
+  // Le formulaire GEO-Light n'a ni nom ni message : seul le délai y compte.
+  const spam = spamReasons(data.website ? {} : { name: data.name, company: data.company, message: data.message }, age);
+  const subject = `${spam.length ? '[Spam?] ' : ''}Nouvelle demande${data.package ? ' ' + data.package : ''} — ${who}`;
   const to = process.env.CONTACT_TO || 'info@zbinden.online';
 
   // Langue de la page d'origine (/fr/…, /en/…, sinon allemand).
   const m = /^https?:\/\/[^/]+\/(fr|en)(\/|$)/.exec(data.page);
   const pageLang = m ? m[1] : 'de';
   const t = COPY[pageLang];
-  data.auto = await startAutoRun(req, data, pageLang);
+  data.auto = spam.length
+    ? `Probablement un robot (${spam.join(', ')}). Aucune confirmation envoyée, rien lancé automatiquement.`
+    : await startAutoRun(req, data, pageLang);
   // Le formulaire GEO-Light est le seul à envoyer le champ « website ».
   const c = data.website ? t.geoLight : t.request;
   // Lien de la signature : selon l'intérêt choisi dans le formulaire, sinon selon la page d'origine.
@@ -368,6 +379,9 @@ export default async function handler(req, res) {
     res.status(502).json({ error: 'send error' });
     return;
   }
+
+  consumeToken(b._t);
+  if (spam.length) { res.status(200).json({ ok: true }); return; }
 
   // La demande est arrivée : un échec de la confirmation ne doit pas faire échouer le formulaire.
   try {
