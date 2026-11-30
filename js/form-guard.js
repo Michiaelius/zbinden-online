@@ -8,7 +8,7 @@
   document.querySelectorAll('a.js-mail').forEach(function (a) {
     var m = a.getAttribute('data-u') + String.fromCharCode(64) + a.getAttribute('data-d');
     a.href = 'mailto:' + m;
-    a.textContent = m;
+    (a.querySelector('[data-mail-text]') || a).textContent = m;
   });
 
   var MAX = 2 * 60 * 60 * 1000;
