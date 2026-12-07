@@ -27,6 +27,8 @@
       person: 'Inhaber/in (optional)', role: 'Funktion',
       lang: 'Sprache Ihrer Kundschaft', langs: { de: 'Deutsch', fr: 'Französisch', en: 'Englisch' },
       questions: 'Diese 8 Fragen stelle ich ChatGPT und Perplexity',
+      qIdentity: 'Was die KI über Sie weiss · mit Ihrem Namen, zählt nicht fürs Ergebnis',
+      qProvider: 'Ob die KI Sie empfiehlt · ohne Ihren Namen, zählt fürs Ergebnis',
       submit: 'Stimmt so – Test anfordern', sending: 'Wird gesendet …', back: 'Zurück',
       error: 'Das hat leider nicht geklappt. Schreiben Sie mir direkt an info\u0040zbinden.online.',
     },
@@ -41,6 +43,8 @@
       person: 'Propriétaire ou direction (facultatif)', role: 'Fonction',
       lang: 'Langue de vos clients', langs: { de: 'Allemand', fr: 'Français', en: 'Anglais' },
       questions: 'Les 8 questions que je pose à ChatGPT et Perplexity',
+      qIdentity: 'Ce que l’IA sait de vous · avec votre nom, ne compte pas dans le résultat',
+      qProvider: 'Si l’IA vous recommande · sans votre nom, compte pour le résultat',
       submit: 'C’est juste – demander le test', sending: 'Envoi en cours …', back: 'Retour',
       error: 'Un problème est survenu. Écrivez-moi directement à info\u0040zbinden.online.',
     },
@@ -55,6 +59,8 @@
       person: 'Owner or management (optional)', role: 'Role',
       lang: 'Language of your customers', langs: { de: 'German', fr: 'French', en: 'English' },
       questions: 'The 8 questions I ask ChatGPT and Perplexity',
+      qIdentity: 'What AI knows about you · with your name, not part of the result',
+      qProvider: 'Whether AI recommends you · without your name, counts for the result',
       submit: 'Looks right – request the test', sending: 'Sending …', back: 'Back',
       error: 'Something went wrong. Please email me directly at info\u0040zbinden.online.',
     },
@@ -124,8 +130,12 @@
     '.gl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}' +
     '.gl-grid .wide{grid-column:1/-1;}' +
     '@media (max-width:560px){.gl-grid{grid-template-columns:1fr;}.gl-inner{padding:22px 16px 18px;}}' +
-    '.gl-q{margin:0;padding:14px 16px 14px 34px;border:1px solid var(--sec-line);border-radius:var(--r-md);background:var(--sec-bg);' +
-    'font-size:.9rem;line-height:1.5;display:grid;gap:6px;}' +
+    '.gl-qbox{display:grid;gap:8px;}' +
+    '.gl-q{margin:0;padding:14px 16px;border:1px solid var(--sec-line);border-radius:var(--r-md);background:var(--sec-bg);' +
+    'font-size:.9rem;line-height:1.5;display:grid;gap:8px;}' +
+    '.gl-q ol{margin:0;padding-left:20px;display:grid;gap:6px;}' +
+    '.gl-qs{font-size:.78rem;font-weight:600;color:var(--sec-muted);}' +
+    '.gl-qs + ol + .gl-qs{margin-top:6px;padding-top:10px;border-top:1px solid var(--sec-line);}' +
     '.gl-qh{font-family:var(--font-ui);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sec-muted);font-weight:600;}' +
     '.gl-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}' +
     '.gl-back{background:none;border:none;color:var(--sec-muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:6px 0;}' +
@@ -162,7 +172,9 @@
     ['de', 'fr', 'en'].map(function (l) { return '<option value="' + l + '">' + T.langs[l] + '</option>'; }).join('') +
     '</select></div>' +
     '</div>' +
-    '<div><div class="gl-qh">' + T.questions + '</div><ol class="gl-q" id="gl-q"></ol></div>' +
+    '<div class="gl-qbox"><div class="gl-qh">' + T.questions + '</div><div class="gl-q">' +
+    '<div class="gl-qs">' + T.qIdentity + '</div><ol id="gl-q"></ol>' +
+    '<div class="gl-qs">' + T.qProvider + '</div><ol id="gl-q2" start="3"></ol></div></div>' +
     '<p class="gl-err" id="gl-pick" hidden>' + T.pick + '</p>' +
     '<p class="gl-err" id="gl-err" hidden>' + T.error + '</p>' +
     '<div class="gl-actions"><button type="button" class="gl-back" id="gl-back">' + T.back + '</button>' +
@@ -197,9 +209,9 @@
 
   function render() {
     var list = buildQuestions(profile);
-    var q = $('q');
-    q.innerHTML = '';
-    list.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; q.appendChild(li); });
+    var q = $('q'), q2 = $('q2');
+    q.innerHTML = ''; q2.innerHTML = '';
+    list.forEach(function (t, i) { var li = document.createElement('li'); li.textContent = t; (i < 2 ? q : q2).appendChild(li); });
     var edited = [];
     if (proposed) {
       ['company', 'city', 'branche', 'person', 'person_role', 'lang'].forEach(function (k) {

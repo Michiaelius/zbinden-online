@@ -340,7 +340,7 @@ const MAIL = {
   de: {
     subject: function (name) { return `Ihr GEO-Light-Ergebnis: ${name} bei ChatGPT und Perplexity`; },
     hi: 'Guten Tag,',
-    intro: 'vielen Dank für Ihre Anfrage zum GEO-Light-Test. Ich habe ChatGPT und Perplexity acht Fragen gestellt, wie sie Ihre potenziellen Kundinnen und Kunden heute stellen.',
+    intro: 'vielen Dank für Ihre Anfrage zum GEO-Light-Test. Ich habe ChatGPT und Perplexity acht Fragen gestellt, wie sie Ihre potenziellen Kundinnen und Kunden heute stellen. Zwei davon nennen Ihren Namen und zeigen, was die KI über Sie weiss; das Ergebnis zählt die sechs Fragen, in denen jemand ohne Ihren Namen nach einem Anbieter sucht.',
     result: 'Ergebnis:',
     pdf: 'Im angehängten PDF finden Sie die drei wichtigsten Ursachen und eine Massnahme, die Sie sofort selbst umsetzen können.',
     strongPdf: 'Im angehängten PDF sehen Sie, was bei Ihnen gut funktioniert, was noch fehlt, und eine Massnahme, die Sie sofort selbst umsetzen können.',
@@ -351,7 +351,7 @@ const MAIL = {
   fr: {
     subject: function (name) { return `Votre résultat GEO-Light : ${name} sur ChatGPT et Perplexity`; },
     hi: 'Bonjour,',
-    intro: 'merci pour votre demande de test GEO-Light. J’ai posé à ChatGPT et Perplexity huit questions, telles que vos clientes et clients potentiels les posent aujourd’hui.',
+    intro: 'merci pour votre demande de test GEO-Light. J’ai posé à ChatGPT et Perplexity huit questions, telles que vos clientes et clients potentiels les posent aujourd’hui. Deux d’entre elles citent votre nom et montrent ce que l’IA sait de vous ; le résultat porte sur les six questions où quelqu’un cherche un prestataire sans connaître votre nom.',
     result: 'Résultat :',
     pdf: 'Dans le PDF ci-joint, vous trouverez les trois causes principales et une mesure que vous pouvez mettre en place vous-même tout de suite.',
     strongPdf: 'Dans le PDF ci-joint, vous verrez ce qui fonctionne bien chez vous, ce qui manque encore, et une mesure que vous pouvez mettre en place vous-même tout de suite.',
@@ -362,7 +362,7 @@ const MAIL = {
   en: {
     subject: function (name) { return `Your GEO-Light result: ${name} on ChatGPT and Perplexity`; },
     hi: 'Dear Sir or Madam,',
-    intro: 'thank you for requesting the GEO-Light test. I asked ChatGPT and Perplexity eight questions of the kind your potential customers ask today.',
+    intro: 'thank you for requesting the GEO-Light test. I asked ChatGPT and Perplexity eight questions of the kind your potential customers ask today. Two of them include your name and show what AI knows about you; the result counts the six questions in which someone looks for a provider without knowing your name.',
     result: 'Result:',
     pdf: 'The attached PDF shows the three main causes and one measure you can put in place yourself right away.',
     strongPdf: 'The attached PDF shows what works well for you, what is still missing, and one measure you can put in place yourself right away.',
