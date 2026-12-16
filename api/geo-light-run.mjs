@@ -117,7 +117,7 @@ async function job(cand, email, reportLang, source) {
     const draft = await createDraft(email, mail.subject, mail.body, stem + '.pdf', pdf);
 
     const facts = a.statements.map(function (s) { return `· ${s.text} (${s.engine}, ${s.tag})`; }).join('\n');
-    await alert(`Brouillon GEO-Light prêt : ${cand.company} — ${test.provider_named} sur 6`, [
+    await alert(`Brouillon GEO-Light prêt : ${cand.company} — ChatGPT ${test.provider_named_chatgpt}/6, Perplexity ${test.provider_named_perplexity}/6`, [
       `Le brouillon de réponse à ${email} est dans les brouillons de ${process.env.GRAPH_MAILBOX || 'custom-software@zbinden.online'}. Relis le PDF et l’e-mail, puis envoie-le depuis Outlook.`,
       draft.webLink ? `<p style="margin:0 0 16px;"><a href="${esc(draft.webLink)}" style="display:inline-block;background:#24576b;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;">Ouvrir le brouillon</a></p>` : '',
       `Résultat : ${test.provider_named} sur 6 (ChatGPT ${test.provider_named_chatgpt}, Perplexity ${test.provider_named_perplexity})` +

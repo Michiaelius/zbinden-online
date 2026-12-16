@@ -15,10 +15,12 @@ const T = {
   de: {
     stem: 'KI-Sichtbarkeit', colon: ':', title: 'KI-Sichtbarkeitstest', tested: 'getestet am {d} mit ChatGPT und Perplexity',
     of6: 'von 6',
-    result: function (n, name, phrase) {
-      return n === 6 ? `Bei allen 6 Fragen, in denen ${phrase}, wurde ${name} genannt.`
-        : n === 0 ? `Bei 6 Fragen, in denen ${phrase}, wurde ${name} noch nicht genannt. Das sind 6 Chancen.`
-        : `Bei ${n} von 6 Fragen, in denen ${phrase}, wurde ${name} genannt. ${n === 5 ? 'Die übrige Frage ist eine Chance.' : `Die übrigen ${6 - n} sind Chancen.`}`;
+    // Ergebnis pro KI-System (seit 2026-12-16): ein kombiniertes «6 von 6» verdeckte ChatGPT 0.
+    result: function (g, p, name, phrase) {
+      const w = function (x) { return x === 0 ? 'nie' : x === 6 ? 'jedes Mal' : x === 1 ? 'einmal' : x + '-mal'; };
+      if (g === 0 && p === 0) return `Bei 6 Fragen, in denen ${phrase}, nannten ChatGPT und Perplexity ${name} noch nie. Das sind 6 Chancen.`;
+      if (g === p) return `Bei 6 Fragen, in denen ${phrase}, nannten ChatGPT und Perplexity ${name} ${g === 6 ? 'jedes Mal' : 'je ' + w(g)}.`;
+      return `Bei 6 Fragen, in denen ${phrase}, nannte ChatGPT ${name} ${w(g)}, Perplexity ${w(p)}.`;
     },
     s1: 'Ergebnis', s2weak: 'Wer stattdessen empfohlen wird', s2strong: 'Wer ausserdem empfohlen wird',
     provider: 'Anbieter', times: 'Genannt in den Antworten der KI-Systeme', count: function (n) { return n + '-mal'; },
@@ -28,29 +30,28 @@ const T = {
     s4weak: 'Die drei wichtigsten Ursachen', s4strong: 'Warum Sie gut dastehen, und was noch fehlt', good: 'Gut:', missing: 'Fehlt:',
     s5: 'Eine Massnahme, die Sie sofort umsetzen können', why: 'Warum:',
     own: 'Formulieren Sie den Text in Ihren eigenen Worten: nur Sie wissen, was heute für Ihr Unternehmen gilt.',
-    s6: 'Ihr nächster Schritt', get: 'Was Sie bekommen', from: 'ab',
-    tiers: ['GEO-Audit', 'Audit + Umsetzung', 'GEO Aktiv (Abo)'],
-    prices: ['CHF 490', "CHF 1'480", 'CHF 249 / Monat'],
-    rowTech: 'KI-Systeme können Ihre Website richtig lesen: strukturierte Daten, einheitliche Firmenangaben, Zugang für KI-Crawler (umgesetzt, nicht nur empfohlen)',
-    rowCheck: 'Neuer KI-Check mit Vorher-Nachher-Vergleich (bei der Umsetzung nach 6 Monaten, im Abo jeden Monat)',
-    rowAnalysis: 'Analyse in sechs Kategorien, priorisierter Aktionsplan und Besprechung (30 Min.)',
-    rowComp: function (c, name) { return `Vergleich mit ${c.join(', ')} & Co.: warum sie empfohlen werden und wo ${name} erwähnt sein sollte`; },
-    rowImpl: 'Umsetzung des Plans:', cause: 'Ursache', causes: 'Ursache', and: 'und',
-    leadTail: 'Der GEO-Audit zeigt, was dort zu tun ist; mit der Umsetzung oder im Abo mit GEO Aktiv setze ich es für Sie um.',
-    gain: 'Ihr Gewinn:',
-    gainWeak: 'Mit dem GEO-Audit sehen Sie, warum andere empfohlen werden und welche Schritte bei Ihnen am meisten bewirken. Mit der Umsetzung erledige ich diese Schritte für Sie, ohne dass Sie selbst Zeit investieren.',
-    gainStrong: 'Sie bauen Ihren Vorsprung gezielt aus, statt ihn dem Zufall zu überlassen. Mit GEO Aktiv beobachte ich Ihre Sichtbarkeit jeden Monat und baue sie für Sie aus.',
-    cta: 'Kostenloses Gespräch vereinbaren (30 Min.)', diff: 'GEO Aktiv: CHF 490 Setup (der Audit), danach CHF 249 pro Monat, Mindestdauer 6 Monate.',
+    s6: 'Ihr nächster Schritt',
+    // Seit 2026-11-25 ein einziges Angebot auf /webdesign#ki-sichtbarkeit (alte Pakete 490 / 1'480 / 249 gestrichen).
+    offerTitle: 'GEO-Optimierung Ihrer Website', offerPrice: 'ab CHF 900', offerNote: 'Analyse und Umsetzung, einmalig, Website bis ca. 5 Seiten',
+    itemAnalysis: function (c) { return c.length ? `sechs gewichtete Kategorien, mit Vergleich zu ${c.join(', ')} & Co.` : 'sechs gewichtete Kategorien, mit Vergleich zu Mitbewerbern'; },
+    lAnalysis: 'Analyse:', lContent: 'Inhalte:', lImpl: 'Umsetzung:',
+    itemFixed: 'Fixpreis nach kurzer Analyse, einmalig bezahlt, ohne Abo. Ihr Design bleibt, wie es ist.',
+    honest: 'Eine Platzierung in ChatGPT & Co. kann niemand garantieren. Zusagen kann ich, dass die KI-Systeme Ihre Website danach korrekt lesen können.',
+    cause: 'Ursache', causes: 'Ursache', and: 'und',
+    cta: 'Kostenloses Gespräch vereinbaren (30 Min.)', diff: 'Grössere Websites nach Offerte.',
     footer: 'Dieser Test ist kostenlos und unverbindlich. Die Antworten von KI-Systemen ändern sich mit der Zeit; dieser Test ist eine Momentaufnahme.',
     site: 'zbinden.online/webdesign',
   },
   fr: {
     stem: 'Visibilite-IA', colon: ' :', title: 'Test de visibilité IA', tested: 'testé le {d} avec ChatGPT et Perplexity',
     of6: 'sur 6',
-    result: function (n, name, phrase) {
-      return n === 6 ? `Dans les 6 questions où ${phrase}, ${name} a été cité à chaque fois.`
-        : n === 0 ? `Dans les 6 questions où ${phrase}, ${name} n’a pas encore été cité. Ce sont 6 opportunités.`
-        : `Dans ${n} des 6 questions où ${phrase}, ${name} a été cité. ${n === 5 ? 'La question restante est une opportunité.' : `Les ${6 - n} autres sont des opportunités.`}`;
+    result: function (g, p, name, phrase) {
+      const w = function (x) { return x === 6 ? 'à chaque fois' : x === 1 ? 'une fois' : x + ' fois'; };
+      if (g === 0 && p === 0) return `Dans les 6 questions où ${phrase}, ni ChatGPT ni Perplexity n’ont encore cité ${name}. Ce sont 6 opportunités.`;
+      if (g === p) return `Dans les 6 questions où ${phrase}, ${name} a été cité ${w(g)} par ChatGPT comme par Perplexity.`;
+      if (g === 0) return `Dans les 6 questions où ${phrase}, ${name} a été cité ${w(p)} par Perplexity, jamais par ChatGPT.`;
+      if (p === 0) return `Dans les 6 questions où ${phrase}, ${name} a été cité ${w(g)} par ChatGPT, jamais par Perplexity.`;
+      return `Dans les 6 questions où ${phrase}, ${name} a été cité ${w(g)} par ChatGPT et ${w(p)} par Perplexity.`;
     },
     s1: 'Résultat', s2weak: 'Qui est recommandé à votre place', s2strong: 'Qui est recommandé en plus de vous',
     provider: 'Prestataire', times: 'Cité dans les réponses des systèmes d’IA', count: function (n) { return n + ' fois'; },
@@ -60,29 +61,27 @@ const T = {
     s4weak: 'Les trois causes principales', s4strong: 'Pourquoi vous êtes bien placé, et ce qui manque encore', good: 'Bien :', missing: 'Manque :',
     s5: 'Une mesure à mettre en place tout de suite', why: 'Pourquoi :',
     own: 'Formulez le texte avec vos propres mots : vous seul savez ce qui vaut aujourd’hui pour votre entreprise.',
-    s6: 'Votre prochaine étape', get: 'Ce que vous obtenez', from: 'dès',
-    tiers: ['Audit GEO', 'Audit + mise en œuvre', 'GEO Actif (abo)'],
-    prices: ['CHF 490', "CHF 1'480", 'CHF 249 / mois'],
-    rowTech: 'Les systèmes d’IA lisent correctement votre site : données structurées, informations d’entreprise cohérentes, accès pour les robots d’IA (mis en place, pas seulement recommandé)',
-    rowCheck: 'Nouveau test IA avec comparaison avant-après (après 6 mois avec la mise en œuvre, chaque mois en abonnement)',
-    rowAnalysis: 'Analyse en six catégories, plan d’action par priorités et entretien (30 min)',
-    rowComp: function (c, name) { return `Comparaison avec ${c.join(', ')} & Cie : pourquoi ils sont recommandés et où ${name} devrait être mentionné`; },
-    rowImpl: 'Mise en œuvre du plan :', cause: 'Cause', causes: 'Causes', and: 'et',
-    leadTail: 'L’audit GEO montre ce qu’il faut faire ; avec la mise en œuvre ou en abonnement avec GEO Actif, je le mets en place pour vous.',
-    gain: 'Ce que vous y gagnez :',
-    gainWeak: 'Avec l’audit GEO, vous voyez pourquoi d’autres sont recommandés et quelles étapes comptent le plus pour vous. Avec la mise en œuvre, je réalise ces étapes pour vous, sans que vous y consacriez votre temps.',
-    gainStrong: 'Vous consolidez votre avance de façon ciblée au lieu de la laisser au hasard. Avec GEO Actif, je suis votre visibilité chaque mois et la renforce pour vous.',
-    cta: 'Réserver un entretien gratuit (30 min)', diff: 'GEO Actif : CHF 490 de mise en place (l’audit), puis CHF 249 par mois, durée minimale 6 mois.',
+    s6: 'Votre prochaine étape',
+    offerTitle: 'Optimisation GEO de votre site', offerPrice: 'dès CHF 900', offerNote: 'analyse et mise en œuvre, paiement unique, site jusqu’à env. 5 pages',
+    itemAnalysis: function (c) { return c.length ? `six catégories pondérées, avec comparaison à ${c.join(', ')} & Cie` : 'six catégories pondérées, avec comparaison à vos concurrents'; },
+    lAnalysis: 'Analyse :', lContent: 'Contenus :', lImpl: 'Mise en œuvre :',
+    itemFixed: 'Prix fixe après une courte analyse, payé une seule fois, sans abonnement. Votre design reste tel quel.',
+    honest: 'Personne ne peut garantir un classement dans ChatGPT & Cie. Je peux garantir que les systèmes d’IA liront ensuite votre site correctement.',
+    cause: 'Cause', causes: 'Causes', and: 'et',
+    cta: 'Réserver un entretien gratuit (30 min)', diff: 'Sites plus grands sur devis.',
     footer: 'Ce test est gratuit et sans engagement. Les réponses des systèmes d’IA évoluent avec le temps ; ce test est un instantané.',
     site: 'zbinden.online/fr/webdesign',
   },
   en: {
     stem: 'AI-Visibility', colon: ':', title: 'AI visibility test', tested: 'tested on {d} with ChatGPT and Perplexity',
     of6: 'of 6',
-    result: function (n, name, phrase) {
-      return n === 6 ? `In all 6 questions where ${phrase}, ${name} was named.`
-        : n === 0 ? `In 6 questions where ${phrase}, ${name} was not named yet. These are 6 opportunities.`
-        : `In ${n} of 6 questions where ${phrase}, ${name} was named. ${n === 5 ? 'The remaining question is an opportunity.' : `The other ${6 - n} are opportunities.`}`;
+    result: function (g, p, name, phrase) {
+      const w = function (x) { return x === 6 ? 'every time' : x === 1 ? 'once' : x + ' times'; };
+      if (g === 0 && p === 0) return `In the 6 questions where ${phrase}, neither ChatGPT nor Perplexity named ${name} yet. These are 6 opportunities.`;
+      if (g === p) return `In the 6 questions where ${phrase}, ${name} was named ${w(g)} by both ChatGPT and Perplexity.`;
+      if (g === 0) return `In the 6 questions where ${phrase}, ${name} was named ${w(p)} by Perplexity, never by ChatGPT.`;
+      if (p === 0) return `In the 6 questions where ${phrase}, ${name} was named ${w(g)} by ChatGPT, never by Perplexity.`;
+      return `In the 6 questions where ${phrase}, ${name} was named ${w(g)} by ChatGPT and ${w(p)} by Perplexity.`;
     },
     s1: 'Result', s2weak: 'Who is recommended instead', s2strong: 'Who else is recommended',
     provider: 'Provider', times: 'Named in the AI systems’ answers', count: function (n) { return n + (n === 1 ? ' time' : ' times'); },
@@ -92,24 +91,22 @@ const T = {
     s4weak: 'The three main causes', s4strong: 'Why you are well placed, and what is still missing', good: 'Good:', missing: 'Missing:',
     s5: 'One measure you can put in place right away', why: 'Why:',
     own: 'Write the text in your own words: only you know what applies to your business today.',
-    s6: 'Your next step', get: 'What you get', from: 'from',
-    tiers: ['GEO audit', 'Audit + implementation', 'GEO Active (subscription)'],
-    prices: ['CHF 490', "CHF 1'480", 'CHF 249 / month'],
-    rowTech: 'AI systems read your website correctly: structured data, consistent company details, access for AI crawlers (implemented, not just recommended)',
-    rowCheck: 'New AI check with before/after comparison (after 6 months with the implementation, every month by subscription)',
-    rowAnalysis: 'Analysis in six categories, prioritised action plan and discussion (30 min)',
-    rowComp: function (c, name) { return `Comparison with ${c.join(', ')} & co.: why they are recommended and where ${name} should be mentioned`; },
-    rowImpl: 'Implementation of the plan:', cause: 'Cause', causes: 'Causes', and: 'and',
-    leadTail: 'The GEO audit shows what to do there; with the implementation or by subscription with GEO Active, I implement it for you.',
-    gain: 'What you gain:',
-    gainWeak: 'With the GEO audit you see why others are recommended and which steps matter most for you. With the implementation I carry out these steps for you, without you investing your own time.',
-    gainStrong: 'You build on your lead deliberately instead of leaving it to chance. With GEO Active, I monitor your visibility every month and build on it for you.',
-    cta: 'Book a free call (30 min)', diff: 'GEO Active: CHF 490 setup (the audit), then CHF 249 per month, minimum term 6 months.',
+    s6: 'Your next step',
+    offerTitle: 'GEO optimisation for your website', offerPrice: 'from CHF 900', offerNote: 'analysis and implementation, paid once, websites up to about 5 pages',
+    itemAnalysis: function (c) { return c.length ? `six weighted categories, with a comparison against ${c.join(', ')} & co.` : 'six weighted categories, with a comparison against competitors'; },
+    lAnalysis: 'Analysis:', lContent: 'Content:', lImpl: 'Implementation:',
+    itemFixed: 'Fixed price after a short analysis, paid once, no subscription. Your design stays as it is.',
+    honest: 'Nobody can guarantee a ranking in ChatGPT & co. What I can promise is that AI systems will read your website correctly afterwards.',
+    cause: 'Cause', causes: 'Causes', and: 'and',
+    cta: 'Book a free call (30 min)', diff: 'Larger websites on request.',
     footer: 'This test is free and without obligation. AI answers change over time; this test is a snapshot.',
     site: 'zbinden.online/en/webdesign',
   },
 };
 
+
+/** Bon résultat = les deux systèmes à 5 ou 6 sur 6 (vert). Un 6 de Perplexity seul ne suffit plus. */
+export function isStrong(test) { return test.provider_named_chatgpt >= 5 && test.provider_named_perplexity >= 5; }
 
 export function fileStem(reportLang, slug) { return `${T[reportLang].stem}-${slug}`; }
 
@@ -175,16 +172,26 @@ const CSS = `
   .action ul.points { margin: 0; padding-left: 8mm; }
   .action ul.points li { margin: 0.6mm 0; }
   .action .why { font-size: 9pt; color: #444; margin: 2mm 0 0; }
+  .result .scores { display: flex; gap: 3mm; }
+  .result .eng { text-align: center; padding: 1.5mm 3.5mm; border-radius: 4px; }
+  .result .eng .lbl { display: block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 1mm; }
+  .result .eng .num { font-size: 24pt; }
+  .result .eng .num small { font-size: 11pt; }
+  .result .eng.ok { background: #e3f1e8; } .result .eng.part { background: #fdf0dc; } .result .eng.wrong { background: #f8e3e3; }
+  .result .eng.ok .lbl, .result .eng.ok .num, .result .eng.ok .num small { color: #1d6b3d; }
+  .result .eng.part .lbl, .result .eng.part .num, .result .eng.part .num small { color: #8a5300; }
+  .result .eng.wrong .lbl, .result .eng.wrong .num, .result .eng.wrong .num small { color: #9b2222; }
   .offer { border: 1.5px solid #24576b; border-radius: 4px; overflow: hidden; break-inside: avoid; }
-  .offer .lead { padding: 3mm 4.5mm; font-size: 9.5pt; }
+  .offer .lead { padding: 3mm 4.5mm 2mm; font-size: 9.5pt; }
   .offer .lead strong { color: #24576b; }
-  .offer table.cmp th, .offer table.cmp td { padding: 1.3mm 2.6mm; font-size: 8.8pt; }
-  .offer table.cmp th.p { text-align: center; width: 17.5%; white-space: nowrap; }
-  .offer table.cmp th.p small { display: block; font-weight: 400; color: #555; }
-  .offer table.cmp th.hl, .offer table.cmp td.hl { background: #e7f0f3; }
-  .offer table.cmp td.y { text-align: center; color: #1d6b3d; font-weight: 700; }
-  .offer table.cmp td.n { text-align: center; color: #aaa; }
-  .offer .gain { padding: 3mm 4.5mm 0; font-size: 9.5pt; }
+  .offer .head { margin: 0 4.5mm; padding: 2.5mm 3.5mm; background: #e7f0f3; border-radius: 3px; display: flex; align-items: baseline; gap: 3mm; flex-wrap: wrap; }
+  .offer .head .t { font-weight: 700; font-size: 10.5pt; color: #1a1a1a; }
+  .offer .head .pr { font-weight: 700; font-size: 10.5pt; color: #24576b; }
+  .offer .head .nt { font-size: 8.5pt; color: #555; }
+  .offer ul.items { margin: 2.5mm 4.5mm 0; padding-left: 5mm; font-size: 9.2pt; }
+  .offer ul.items li { margin-bottom: 1mm; }
+  .offer .honest { padding: 1.5mm 4.5mm 0; font-size: 8.5pt; color: #555; }
+  .offer .gain { padding: 2mm 4.5mm 0; font-size: 9.5pt; }
   .offer .bottom { background: #24576b; color: #fff; padding: 3mm 4.5mm; margin-top: 3mm; display: flex; align-items: center; gap: 5mm; }
   .offer .bottom .cta { display: inline-block; background: #fff; color: #24576b; font-weight: 700; padding: 1.8mm 4mm; border-radius: 3px; text-decoration: none; white-space: nowrap; }
   .offer .bottom span { font-size: 8.5pt; color: #d6e4ea; }
@@ -221,9 +228,9 @@ export function otherLangNote(cand, zefix, reportLang) {
 
 export function renderReportHtml(cand, test, a, reportLang, zefix) {
   const t = T[reportLang];
-  const n = test.provider_named;
+  const g = test.provider_named_chatgpt, pp = test.provider_named_perplexity;
   const langNote = otherLangNote(cand, zefix, reportLang);
-  const strong = n >= 5;
+  const strong = isStrong(test);
   const name = cand.company;
   a.provider_phrase = String(a.provider_phrase || '').replace(/^\s*(wenn|où|where)\s+/i, '');
   const tagClass = { ok: 'ok', wrong: 'wrong', mixup: 'wrong', partial: 'part', absent: 'part' };
@@ -250,28 +257,19 @@ export function renderReportHtml(cand, test, a, reportLang, zefix) {
     return `<li>${pre}${rich(c.text)}</li>`;
   }).join('');
 
-  // Coche dessinée : le ✓ n'existe pas dans Noto Sans et Chromium sur Vercel n'a pas d'autre police.
-  const check = '<svg width="11" height="9" viewBox="0 0 11 9" aria-label="✓"><path d="M1 4.6 4 7.5 10 1.2" fill="none" stroke="#1d6b3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const yes = `<td class="y">${check}</td>`, no = '<td class="n">—</td>', yesHl = `<td class="y hl">${check}</td>`;
   const labelled = function (label, text) { return (label ? `<strong>${esc(label)}</strong> ` : '') + rich(text); };
-  // Les deux lignes liées aux causes, dans l'ordre de leur premier numéro (« Fehlt 1 » avant « Fehlt 2 »).
-  const first = function (nums) { return Math.min.apply(null, (nums || []).concat([9])); };
-  const causeRows = [
-    [first(a.row_causes.content), labelled(causeLabel(t, a.row_causes.content, a.causes, strong), a.row_content)],
-    [first(a.row_causes.competitors), labelled(causeLabel(t, a.row_causes.competitors, a.causes, strong),
-      a.competitors.length ? t.rowComp(a.competitors.slice(0, 2).map(function (c) { return c.name; }), name) : a.row_competitors)],
-  ].sort(function (x, y) { return x[0] - y[0]; }).map(function (r) { return [r[1], yes + yes + yesHl]; });
-  const rows = [
-    [esc(t.rowTech), no + yes + yesHl],
-    [esc(t.rowCheck), no + yes + yesHl],
-  ].concat(causeRows, [
-    [esc(t.rowAnalysis), yes + yes + yesHl],
-    [labelled(t.rowImpl, a.row_implementation), no + yes + yesHl],
-  ]).map(function (r) { return `<tr><td>${r[0]}</td>${r[1]}</tr>`; }).join('');
-
-  const heads = t.tiers.map(function (tier, i) {
-    return `<th class="p${i === 2 ? ' hl' : ''}">${esc(tier)}<small>${t.from} ${t.prices[i]}</small></th>`;
-  }).join('');
+  // Un seul forfait depuis 2026-11-25 (GEO-Optimierung ab CHF 900) : liste de ce qu'il contient, adaptée au rapport.
+  const compNames = a.competitors.slice(0, 2).map(function (c) { return c.name; });
+  const items = [
+    `<strong>${esc(t.lAnalysis)}</strong> ` + (compNames.length || !a.row_competitors ? esc(t.itemAnalysis(compNames)) : rich(a.row_competitors)),
+    labelled(causeLabel(t, a.row_causes.content, a.causes, strong) || t.lContent, a.row_content),
+    labelled(t.lImpl, a.row_implementation),
+    esc(t.itemFixed),
+  ].map(function (x) { return `<li>${x}</li>`; }).join('');
+  const lvl = function (x) { return x >= 5 ? 'ok' : x >= 3 ? 'part' : 'wrong'; };
+  const score = function (label, x) {
+    return `<div class="eng ${lvl(x)}"><span class="lbl">${label}</span><div class="num">${x} <small>${t.of6}</small></div></div>`;
+  };
 
   return `<!DOCTYPE html>
 <html lang="${reportLang}">
@@ -287,8 +285,8 @@ export function renderReportHtml(cand, test, a, reportLang, zefix) {
 
 <h2><span class="n">1</span>${t.s1}</h2>
 <div class="result">
-  <div class="num">${n} <small>${t.of6}</small></div>
-  <div class="txt">${esc(t.result(n, name, a.provider_phrase))}
+  <div class="scores">${score('ChatGPT', g)}${score('Perplexity', pp)}</div>
+  <div class="txt">${esc(t.result(g, pp, name, a.provider_phrase))}
     <span>${rich(a.result_note)}</span></div>
 </div>
 
@@ -316,12 +314,10 @@ ${section2}
 <div style="break-inside:avoid">
 <h2><span class="n">6</span>${t.s6}</h2>
 <div class="offer">
-  <div class="lead">${rich(a.offer_lead)} ${esc(t.leadTail)}</div>
-  <table class="cmp">
-    <thead><tr><th>${t.get}</th>${heads}</tr></thead>
-    <tbody>${rows}</tbody>
-  </table>
-  <div class="gain"><strong>${t.gain}</strong> ${esc(strong ? t.gainStrong : t.gainWeak)}</div>
+  <div class="lead">${rich(a.offer_lead)}</div>
+  <div class="head"><span class="t">${esc(t.offerTitle)}</span><span class="pr">${esc(t.offerPrice)}</span><span class="nt">${esc(t.offerNote)}</span></div>
+  <ul class="items">${items}</ul>
+  <div class="honest">${esc(t.honest)}</div>
   ${langNote ? `<div class="gain">${esc(langNote)}</div>` : ''}
   <div class="bottom"><a class="cta" href="${CALENDLY}">${esc(t.cta)}</a><span>${esc(t.diff)}</span></div>
 </div>
@@ -377,11 +373,11 @@ export function renderEmail(cand, test, a, reportLang, zefix) {
   const langNote = otherLangNote(cand, zefix, reportLang);
   const m = MAIL[reportLang];
   const t = T[reportLang];
-  const strong = test.provider_named >= 5;
+  const strong = isStrong(test);
   const body = [
     m.hi, '',
     m.intro, '',
-    `${m.result} ${t.result(test.provider_named, cand.company, a.provider_phrase)}`, '',
+    `${m.result} ${t.result(test.provider_named_chatgpt, test.provider_named_perplexity, cand.company, a.provider_phrase)}`, '',
     a.email_paragraph.replace(/\*\*/g, ''), '',
     strong ? m.strongPdf : m.pdf, '',
     ...(langNote ? [langNote, ''] : []),

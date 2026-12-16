@@ -55,11 +55,13 @@ Felder:
 - "branche_label" und "city_label": Branche und Ort des Profils, in die Berichtssprache übersetzt
   (z. B. "Innovationsberater" → fr "conseiller en innovation", "Schweiz" → fr "Suisse"). Ist die
   Berichtssprache die Sprache des Profils, unverändert übernehmen.
-- "result_note": EIN ruhiger Satz unter dem Ergebnis (der Satz davor nennt die Chancen schon, nicht
-  wiederholen). Schwach (0 bis 2 von 6): dass das bei kleineren Unternehmen dieser Art häufig ist und
-  sich gezielt verbessern lässt. Das Ergebnis nicht schönreden. Mittel (3 bis 4): was schon
-  funktioniert und dass es ausbaufähig ist. Stark (5 bis 6): klar sagen, dass es ein sehr gutes Ergebnis
-  ist, und wie sich die beiden KI-Systeme unterscheiden.
+- "result_note": EIN ruhiger Satz unter dem Ergebnis. Das Ergebnis wird PRO KI-System gezeigt
+  (ChatGPT n von 6, Perplexity m von 6); der Satz davor nennt beide Zahlen schon, nicht wiederholen.
+  Beide schwach (0 bis 2): dass das bei kleineren Unternehmen dieser Art häufig ist und sich gezielt
+  verbessern lässt. Das Ergebnis nicht schönreden. Beide stark (5 bis 6): klar sagen, dass es ein sehr
+  gutes Ergebnis ist. Ein System deutlich besser als das andere: das gute Ergebnis anerkennen und sagen,
+  dass beim schwächeren die Chance liegt; ist ChatGPT das schwächere, erwähnen, dass es das
+  meistgenutzte KI-System ist. Sonst (3 bis 4): was schon funktioniert und dass es ausbaufähig ist.
 - "provider_phrase": Nebensatz, der den Satz «Bei 6 Fragen, in denen ___, wurde X genannt.» bzw.
   «Dans les 6 questions où ___» / «In 6 questions where ___» ergänzt. Ohne «wenn», «où», «where».
   Beispiele: de "jemand in Frick einen Maler sucht" / "ein KMU eine Innovationsberatung sucht";
@@ -76,7 +78,7 @@ Felder:
 - "causes": genau 3 Ursachen, je ein bis zwei kurze Sätze, jede belegt durch etwas Gesehenes (Website,
   Handelsregister, Antworten). Neutral: was die KI-Systeme sehen und wie sie es deuten, ohne die
   Ausrichtung des Unternehmens als Fehler darzustellen. Die Ursache trotzdem klar nennen, auch wenn sie
-  unbequem ist (z. B. die Startseite stellt eine andere Tätigkeit in den Vordergrund). Bei 5 bis 6 von 6: GENAU eine erste Ursache mit "kind" "good" (was gut ist),
+  unbequem ist (z. B. die Startseite stellt eine andere Tätigkeit in den Vordergrund). Wenn BEIDE Systeme 5 oder 6 von 6 haben: GENAU eine erste Ursache mit "kind" "good" (was gut ist),
   dann GENAU zwei mit "kind" "missing" (was fehlt, z. B. weniger Bewertungen als die vorne genannten
   Mitbewerber, Standorte oder Leistungen, die nie genannt werden, ein KI-System nennt sie seltener);
   sonst alle drei "kind" "none". Diagnose, keine Anleitung. Je höchstens 35 Wörter.
@@ -90,20 +92,21 @@ Felder:
   Eindeutiges, schreibe nur die Frage. "text" = "". Der Inhaber formuliert selbst.
   Betrifft sie etwas anderes, das das Unternehmen nicht beschreibt (z. B. eine Bitte um eine Bewertung an
   Kunden): "text" = der Text zum Übernehmen (höchstens 70 Wörter), "points" = [].
-  Bei 5 bis 6 von 6 betrifft die Massnahme etwas, das fehlt (z. B. eine Bitte um Bewertungen), nicht die
+  Wenn beide Systeme 5 oder 6 von 6 haben, betrifft die Massnahme etwas, das fehlt (z. B. eine Bitte um Bewertungen), nicht die
   Startseite, wenn diese schon klar ist.
-- "offer_lead": ein bis zwei Sätze für den Abschnitt «Ihr nächster Schritt»: welcher Teil der Ursachen
-  mit der Technik allein gelöst ist und welcher Inhalte und Erwähnungen auf anderen Seiten braucht.
+- "offer_lead": ein bis zwei Sätze für den Abschnitt «Ihr nächster Schritt», der EIN Angebot zeigt: die
+  GEO-Optimierung der Website (Analyse und Umsetzung: strukturierte Daten, Zugang für KI-Crawler, Texte
+  und FAQ). Sag, welche der Ursachen sie direkt angeht. Keine Preise, keine anderen Pakete.
   Den wichtigsten Teilsatz zwischen ** ** setzen (wird fett).
-- "row_content": Tabellenzeile (höchstens 22 Wörter), was der GEO-Audit zu den Inhalten zeigt, mit dem
+- "row_content": Listenpunkt (höchstens 22 Wörter), was die Analyse zu den Inhalten zeigt, mit dem
   Firmennamen, z. B. "was auf Ihre Startseite und Ihre Angebotsseite gehört, damit innoFutura klar
   als Innovationsberatung erkannt wird" (ohne «Ursache n:»).
-- "row_competitors": nur gebraucht, wenn keine Mitbewerber genannt werden: Tabellenzeile (höchstens
-  22 Wörter), was der GEO-Audit dann klärt (z. B. wo Kunden in der Region suchen und wo das Unternehmen
+- "row_competitors": nur gebraucht, wenn keine Mitbewerber genannt werden: Listenpunkt (höchstens
+  22 Wörter), was die Analyse dann klärt (z. B. wo Kunden in der Region suchen und wo das Unternehmen
   erwähnt sein sollte). Sonst ein leerer String.
 - "row_causes": welche Ursachen (Nummern 1 bis 3 in der Liste "causes") zu row_content bzw. zum Vergleich
   mit den Mitbewerbern gehören. Nie eine Ursache mit "kind" "good".
-- "row_implementation": höchstens 18 Wörter, was bei der Umsetzung konkret gemacht wird, passend zu diesem Bericht, z. B.
+- "row_implementation": höchstens 18 Wörter, was bei der Umsetzung auf der Website konkret gemacht wird, passend zu diesem Bericht, z. B.
   "Texte für Startseite und Angebot überarbeitet, FAQ, strukturierte Daten zu Angebot und Öffnungszeiten" (ohne «Umsetzung des Plans:»).
 - "email_paragraph": ein bis zwei Sätze für die E-Mail: wer stattdessen (oder zusätzlich) empfohlen wird
   und was die KI über das Unternehmen sagt, ob es stimmt oder nicht.`;
@@ -266,8 +269,8 @@ export async function writeReport(cand, test, siteText, zefix, reportLang) {
     `Sprache der Fragen: ${cand.lang}`,
     `Unternehmen: ${cand.company} · Website: ${cand.domain} · Ort: ${cand.city} · Branche: ${cand.branche} · ` +
       `Angebote: ${(cand.offers || []).join(', ')}${cand.person ? ` · Person: ${cand.person}` : ''}`,
-    `Ergebnis: bei ${test.provider_named} von 6 Anbieterfragen genannt (ChatGPT ${test.provider_named_chatgpt} von 6, ` +
-      `Perplexity ${test.provider_named_perplexity} von 6). Eigene Website als Quelle in ${test.cited_source_count} von 16 Antworten.`,
+    `Ergebnis pro KI-System (so im Bericht gezeigt): ChatGPT ${test.provider_named_chatgpt} von 6, ` +
+      `Perplexity ${test.provider_named_perplexity} von 6 Anbieterfragen. Eigene Website als Quelle in ${test.cited_source_count} von 16 Antworten.`,
     zefix ? `Handelsregister: ${zefix.name}, Sitz ${zefix.seat}. Zweck: ${zefix.purpose}` +
       (zefix.others.length ? ` (weitere Treffer: ${zefix.others.join('; ')})` : '') : 'Handelsregister: kein eindeutiger Eintrag gefunden (nicht als Ursache verwenden).',
     '', '=== Antworten ===', answersBlock(test),
